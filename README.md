@@ -1,11 +1,5 @@
 <a name="readme-top"></a>
 
-<!-- PROJECT SHIELDS -->
-[![Contributors][contributors-shield]][contributors-url]
-[![Forks][forks-shield]][forks-url]
-[![Stargazers][stars-shield]][stars-url]
-[![Issues][issues-shield]][issues-url]
-[![MIT License][license-shield]][license-url]
 
 <!-- PROJECT LOGO -->
 <br />
@@ -20,13 +14,8 @@
     Une plateforme End-to-End qui transforme les rapports PDF de Bank Al-Maghrib en un agent IA conversationnel (Text-to-SQL) sur Azure.
     <br />
     <a href="https://github.com/zairi-yassine/bam-finance-ai"><strong>Explorer le code »</strong></a>
-    <br />
-    <br />
-    <a href="https://bam-api.salmonstone-d58feffe.francecentral.azurecontainerapps.io/docs">Voir l'API en direct</a>
+    <br /> 
     ·
-    <a href="https://github.com/zairi-yassine/bam-finance-ai/issues">Signaler un bug</a>
-    ·
-    <a href="https://github.com/zairi-yassine/bam-finance-ai/issues">Demander une fonctionnalité</a>
   </p>
 </div>
 

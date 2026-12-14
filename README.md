@@ -177,7 +177,7 @@ Distribué sous la licence MIT. Voir `LICENSE.txt` pour plus d'informations.
 <!-- CONTACT -->
 ## Contact
 
-Yassine Zairi - - [Ton Email](yassinezairi242@gmail.com)
+Yassine Zairi — [yassinezairi242@gmail.com](mailto:yassinezairi242@gmail.com) · [GitHub](https://github.com/zairi-yassine)
 
 Lien du projet : [https://github.com/zairi-yassine/bam-finance-ai](https://github.com/zairi-yassine/bam-finance-ai)
 
@@ -195,8 +195,6 @@ Lien du projet : [https://github.com/zairi-yassine/bam-finance-ai](https://githu
 [issues-url]: https://github.com/zairi-yassine/bam-finance-ai/issues
 [license-shield]: https://img.shields.io/github/license/zairi-yassine/bam-finance-ai.svg?style=for-the-badge
 [license-url]: https://github.com/zairi-yassine/bam-finance-ai/blob/master/LICENSE.txt
-[linkedin-shield]: https://img.shields.io/badge/-LinkedIn-black.svg?style=for-the-badge&logo=linkedin&colorB=555
-[linkedin-url]: https://linkedin.com/in/ton-profil
 [product-screenshot]: docs/architecture.png
 [product-screenshot-ui]: docs/ui_screenshot.png
 
@@ -212,4 +210,3 @@ Lien du projet : [https://github.com/zairi-yassine/bam-finance-ai](https://githu
 [FastAPI-url]: https://fastapi.tiangolo.com/
 [Next.js-badge]: https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=next.js&logoColor=white
 [Next.js-url]: https://nextjs.org/
-```

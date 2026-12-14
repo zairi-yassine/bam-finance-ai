@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="1200" height="420" fill="#0b1f3a"/>
+  <text x="60" y="64" font-size="34" font-weight="700" fill="#ffffff">Pipeline ELT — Bronze → Silver → Gold</text>
+  <text x="60" y="98" font-size="19" fill="#9fc3e8">De rapports PDF non structurés à un entrepôt gouverné, testé et interrogeable en langage naturel</text>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#38bdf8"/>
+    </marker>
+  </defs>
+  <g text-anchor="middle" fill="#ffffff">
+    <rect x="60" y="150" width="300" height="170" rx="14" fill="#3a2a12" stroke="#f59e0b"/>
+    <text x="210" y="200" font-size="26" font-weight="700">BRONZE</text>
+    <text x="210" y="238" font-size="17" fill="#f3ddba">12 rapports PDF bruts</text>
+    <text x="210" y="266" font-size="17" fill="#f3ddba">CSV taux de change 65 000 lignes</text>
+    <text x="210" y="294" font-size="17" fill="#f3ddba">ADLS Gen2</text>
+    <rect x="450" y="150" width="300" height="170" rx="14" fill="#26303d" stroke="#cbd5e1"/>
+    <text x="600" y="200" font-size="26" font-weight="700">SILVER</text>
+    <text x="600" y="238" font-size="17" fill="#dbe5f0">Extraction pdfplumber</text>
+    <text x="600" y="266" font-size="17" fill="#dbe5f0">Nettoyage · formats européens</text>
+    <text x="600" y="294" font-size="17" fill="#dbe5f0">Parquet typé</text>
+    <rect x="840" y="150" width="300" height="170" rx="14" fill="#3a3410" stroke="#facc15"/>
+    <text x="990" y="200" font-size="26" font-weight="700">GOLD</text>
+    <text x="990" y="238" font-size="17" fill="#f5ecc8">dbt · Star Schema hybride</text>
+    <text x="990" y="266" font-size="17" fill="#f5ecc8">Modèle AI-Optimized dénormalisé</text>
+    <text x="990" y="294" font-size="17" fill="#f5ecc8">Azure SQL · tests dbt</text>
+  </g>
+  <g stroke="#38bdf8" stroke-width="3">
+    <line x1="366" y1="235" x2="444" y2="235" marker-end="url(#arr)"/>
+    <line x1="756" y1="235" x2="834" y2="235" marker-end="url(#arr)"/>
+  </g>
+  <text x="600" y="378" font-size="19" fill="#9fc3e8" text-anchor="middle">Résultat : un analyste pose sa question en français, l'agent génère le SQL sécurisé et répond.</text>
+</svg>

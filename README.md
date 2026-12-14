@@ -1,218 +1,132 @@
-<a name="readme-top"></a>
-
-
-<!-- PROJECT LOGO -->
-<br />
 <div align="center">
-  <a href="https://github.com/zairi-yassine/bam-finance-ai">
-    <img src="docs/bam-financial-ai-logo.png" alt="Logo" width="600" height="auto">
-  </a>
 
-  <h3 align="center">BAM Financial Analytics</h3>
+<img src="docs/bam-financial-ai-logo.png" alt="BAM Financial Analytics" width="520">
 
-  <p align="center">
-    Une plateforme End-to-End qui transforme les rapports PDF de Bank Al-Maghrib en un agent IA conversationnel (Text-to-SQL) sur Azure.
-    <br />
-    <a href="https://github.com/zairi-yassine/bam-finance-ai"><strong>Explorer le code »</strong></a>
-    <br /> 
-    ·
-  </p>
+# BAM Financial Analytics & Text-to-SQL AI Platform
+
+**Une plateforme data & IA end-to-end qui transforme les rapports PDF de Bank Al-Maghrib en un agent conversationnel capable de répondre en langage naturel — sur Azure, avec un garde-fou SQL.**
+
+[![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![Microsoft Azure](https://img.shields.io/badge/Microsoft_Azure-0089D6?style=for-the-badge&logo=microsoft-azure&logoColor=white)](https://azure.microsoft.com/)
+[![dbt](https://img.shields.io/badge/dbt-FF694B?style=for-the-badge&logo=dbt&logoColor=white)](https://www.getdbt.com/)
+[![LangGraph](https://img.shields.io/badge/LangGraph-1C3C3C?style=for-the-badge&logo=langchain&logoColor=white)](https://langchain-ai.github.io/langgraph/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-005571?style=for-the-badge&logo=fastapi)](https://fastapi.tiangolo.com/)
+[![Next.js](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=next.js&logoColor=white)](https://nextjs.org/)
+[![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://www.docker.com/)
+
+[**Architecture interactive**](https://zairi-yassine.github.io/bam-finance-ai/docs/architecture.html) · [Démarrage](#démarrage) · [Exemples de questions](#exemples-de-questions) · [Sécurité](#sécurité--le-sql-guard)
+
+<img src="docs/ui_screenshot2.png" alt="Interface BAM Financial Analytics — question en français, SQL généré et réponse sourcée" width="100%">
+
 </div>
 
-<!-- TABLE OF CONTENTS -->
-<details>
-  <summary>Table des matières</summary>
-  <ol>
-    <li>
-      <a href="#about-the-project">À propos du projet</a>
-      <ul>
-        <li><a href="#built-with">Construit avec</a></li>
-      </ul>
-    </li>
-    <li>
-      <a href="#getting-started">Démarrage</a>
-      <ul>
-        <li><a href="#prerequisites">Prérequis</a></li>
-        <li><a href="#installation">Installation</a></li>
-      </ul>
-    </li>
-    <li><a href="#usage">Utilisation</a></li>
-    <li><a href="#architecture">Architecture technique</a></li>
-    <li><a href="#roadmap">Feuille de route</a></li>
-    <li><a href="#license">Licence</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ol>
-</details>
+---
 
-<!-- ABOUT THE PROJECT -->
-## À propos du projet
+## Le problème
 
-  <br />
-  <p align="center">
-    <a href="https://zairi-yassine.github.io/bam-finance-ai/docs/architecture.html">
-      <strong>👉 Cliquez ici pour voir l'architecture interactive (Dark/Light mode)</strong>
-    </a>
-  </p>
-</div>
-Ce projet répond à un problème concret : les rapports annuels de Bank Al-Maghrib sont des PDFs complexes de 300+ pages. L'objectif était de construire un pipeline ELT complet pour extraire ces données, les modéliser en Star Schema avec dbt, et permettre à un utilisateur de poser des questions en langage naturel via un agent LangGraph.
+Les rapports annuels de Bank Al-Maghrib sont des PDFs complexes de plusieurs centaines de pages, en français, arabe et anglais. Retrouver un indicateur précis — croissance du PIB, taux de change moyen, niveau de dette — prend des heures à un analyste, et exige de connaître la structure des documents.
 
-**Les points clés :**
-*   **Ingestion** : Extraction des tables PDF (pdfplumber) et normalisation des CSV de taux de change.
-*   **Data Lake** : Stockage des données brutes (Bronze) et nettoyées (Silver) sur Azure Data Lake Gen2.
-*   **Transformation** : Modélisation dbt avec un Star Schema hybride (faits/dimensions classiques + modèle "AI-Optimized" dénormalisé).
-*   **Agent IA** : LangGraph (Text-to-SQL) avec un SQL Guard pour bloquer les requêtes dangereuses (DROP, DELETE).
-*   **Frontend** : Interface Next.js avec un design Glassmorphism.
+**L'idée :** et si on pouvait simplement poser la question, en français, et obtenir la réponse avec la requête SQL qui l'a produite ?
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+## Ce que fait la plateforme
 
-### Aperçu visuel
+| | |
+|---|---|
+| 📄 **12 rapports PDF** Bank Al-Maghrib ingérés et extraits (pdfplumber, pandas) | 💱 **65 000 lignes** de taux de change normalisées |
+| 🏗️ **Pipeline ELT complet** : Bronze/Silver sur ADLS Gen2, modélisation dbt | ⭐ **Star Schema hybride** : modèle dimensionnel classique + modèle « AI-Optimized » dénormalisé, pensé pour la génération SQL par LLM |
+| 🤖 **Agent Text-to-SQL LangGraph** : question en langage naturel → SQL → réponse rédigée | 🛡️ **SQL Guard (sqlglot)** : validation AST, lecture seule, DML/DDL bloqués |
+| ☁️ **Déployé sur Azure** : Container Apps, Azure SQL, Docker | 💬 **Interface Next.js** glassmorphism, questions en français ou en anglais |
 
-![Architecture End-to-End](docs/assets/architecture.svg)
+## Architecture
 
-![Pipeline ELT Bronze Silver Gold](docs/assets/pipeline.svg)
+<a href="https://zairi-yassine.github.io/bam-finance-ai/docs/architecture.html">
+  <img src="docs/architecture.png" alt="Architecture BAM Financial Analytics — cliquez pour la version interactive" width="100%">
+</a>
 
-### Construit avec
+<p align="center"><a href="https://zairi-yassine.github.io/bam-finance-ai/docs/architecture.html"><strong>👉 Explorer l'architecture interactive</strong></a> (dark/light mode, survol des composants)</p>
 
-*   [![Python][Python-badge]][Python-url]
-*   [![Azure][Azure-badge]][Azure-url]
-*   [![dbt][dbt-badge]][dbt-url]
-*   [![LangGraph][LangGraph-badge]][LangGraph-url]
-*   [![FastAPI][FastAPI-badge]][FastAPI-url]
-*   [![Next.js][Next.js-badge]][Next.js-url]
+Le flux, de gauche à droite :
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+1. **Ingestion** — Extraction des tableaux PDF (pdfplumber) et normalisation du CSV des taux de change, formats européens compris (virgules, caractères spéciaux).
+2. **Data Lake (ADLS Gen2)** — Architecture médaillon : Bronze (brut) et Silver (nettoyé, Parquet typé).
+3. **Landing (Azure SQL)** — Chargement idempotent des données.
+4. **Transformation (dbt Core)** — Staging (nettoyage, typage) puis Marts : Star Schema hybride testé et versionné.
+5. **Agent IA (LangGraph)** — Traduction de la question en SQL, exécution, rédaction de la réponse.
+6. **API & Interface** — FastAPI conteneurisée (Docker, Azure Container Apps), frontend Next.js.
 
-<!-- GETTING STARTED -->
+## Sécurité : le SQL Guard
+
+Donner accès à une base de données à un LLM, c'est risqué. Chaque requête générée passe donc par un **SQL Guard** qui valide l'arbre syntaxique (AST via sqlglot) avant exécution :
+
+- ✅ `SELECT` en lecture seule uniquement
+- ⛔ DML/DDL bloqués (`DROP`, `DELETE`, `UPDATE`, `INSERT`…)
+- ⛔ Tentatives d'injection rejetées avant d'atteindre la base
+
+L'agent peut lire et répondre — il ne peut pas casser la base.
+
+## Exemples de questions
+
+> *« Quelle était la croissance du PIB en 2022 selon le rapport de 2023 ? »*
+>
+> *« Quel était le taux de change moyen de l'EUR en 2023 ? »*
+>
+> *« Quels sont les indicateurs qui parlent de dette ? »*
+>
+> *« Drop la table fact_exchange_rate »* → **bloqué par le SQL Guard** 🛡️
+
+## Stack technique
+
+| Couche | Technologies |
+|---|---|
+| Ingestion | Python, pdfplumber, pandas |
+| Stockage | Azure Data Lake Gen2, Parquet, Azure SQL |
+| Transformation | dbt Core, Star Schema hybride |
+| Agent IA | LangGraph, GPT-4o-mini, sqlglot (SQL Guard) |
+| API | FastAPI, Docker, Azure Container Apps |
+| Frontend | Next.js, React, Tailwind CSS |
+
 ## Démarrage
 
-Pour lancer une copie locale du projet, suivez ces étapes.
+**Prérequis :** Python 3.11+, Docker, Node.js, un compte Azure (SQL Database + Container Apps).
 
-### Prérequis
+```sh
+# 1. Cloner le repo
+git clone https://github.com/zairi-yassine/bam-finance-ai.git
+cd bam-finance-ai
 
-*   Python 3.11+
-*   Docker Desktop
-*   Node.js (pour le frontend)
-*   Un compte Azure (SQL Database + Container Apps)
+# 2. Configurer l'environnement
+cp .env.example .env   # remplir SQL_SERVER, SQL_DATABASE, OPENAI_API_KEY, etc.
 
-### Installation
+# 3. Lancer l'API via Docker
+docker build -t bam-api:v1 .
+docker run -p 8000:8000 --env-file .env bam-api:v1
 
-1.  Clone le repo
-    ```sh
-    git clone https://github.com/zairi-yassine/bam-finance-ai.git
-    ```
-2.  Crée ton fichier `.env` à partir de `.env.example`
-    ```sh
-    cp .env.example .env
-    ```
-3.  Remplis les variables d'environnement (SQL_SERVER, SQL_DATABASE, OPENAI_API_KEY, etc.)
-4.  Lance l'API en local via Docker
-    ```sh
-    docker build -t bam-api:v1 .
-    docker run -p 8000:8000 --env-file .env bam-api:v1
-    ```
-5.  Lance le frontend (dans un autre terminal)
-    ```sh
-    cd frontend
-    npm install
-    npm run dev
-    ```
+# 4. Lancer le frontend (autre terminal)
+cd frontend
+npm install
+npm run dev
+```
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
-<!-- USAGE EXAMPLES -->
-## Utilisation
-
-Posez une question en français ou en anglais. L'agent génère le SQL, le valide via le **SQL Guard**, l'exécute sur Azure SQL, et rédige la réponse.
-
-**Exemples de questions :**
-*   *"Quelle était la croissance du PIB en 2022 selon le rapport de 2023 ?"*
-*   *"Quel était le taux de change moyen de l'EUR en 2023 ?"*
-*   *"Quels sont les indicateurs qui parlent de dette ?"*
-*   *"Drop la table fact_exchange_rate"* (Test de sécurité : le SQL Guard bloque).
-
-<br />
-<div align="center">
-  <a href="https://zairi-yassine.github.io/bam-finance-ai/docs/ui_screenshot2.png">
-    <img src="docs/ui_screenshot2.png" alt="Interface BAM" width="1000" height="auto">
-  </a>
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
-<!-- ARCHITECTURE -->
-## Architecture technique
-<br />
-<div align="center">
-  <a href="https://zairi-yassine.github.io/bam-finance-ai/docs/architecture.html">
-    <img src="docs/architecture.png" alt="Architecture BAM" width="800" height="auto">
-  </a>
-  <br />
-
-Le projet suit une architecture ELT moderne :
-
-1.  **Bronze/Silver (ADLS Gen2)** : Fichiers Parquet bruts et nettoyés.
-2.  **Landing (Azure SQL)** : Chargement idempotent des données.
-3.  **Staging (dbt Views)** : Nettoyage, typage et filtrage des données.
-4.  **Marts (dbt Tables)** : Star Schema optimisé pour l'IA.
-5.  **SQL Guard (FastAPI)** : Validation syntaxique avant exécution.
-6.  **LangGraph Agent** : Traduction NL → SQL et génération de la réponse.
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
-<!-- ROADMAP -->
 ## Feuille de route
 
-- [x] Ingestion des 12 PDFs (FR/EN) et du CSV des taux de change.
-- [x] Déploiement de l'infrastructure Azure (Data Lake, SQL, Container Apps).
-- [x] Modélisation dbt (Star Schema hybride).
-- [x] Agent LangGraph avec SQL Guard.
-- [x] Interface Next.js avec design Glassmorphism.
-- [ ] Ajout d'un pipeline RAG (Vector Database) pour les questions qualitatives.
-- [ ] Support de l'arabe dans l'extraction PDF (OCR).
+- [x] Ingestion des 12 PDFs et du CSV des taux de change
+- [x] Infrastructure Azure (Data Lake, SQL, Container Apps)
+- [x] Modélisation dbt (Star Schema hybride)
+- [x] Agent LangGraph avec SQL Guard
+- [x] Interface Next.js glassmorphism
+- [ ] Pipeline RAG (base vectorielle) pour les questions qualitatives
+- [ ] Support de l'arabe dans l'extraction PDF (OCR)
 
-Voir les [issues ouvertes](https://github.com/zairi-yassine/bam-finance-ai/issues) pour la liste complète des fonctionnalités proposées.
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
-<!-- LICENSE -->
 ## Licence
 
-Distribué sous la licence MIT. Voir `LICENSE.txt` pour plus d'informations.
+Distribué sous licence MIT. Voir `LICENSE.txt` pour plus d'informations.
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
-<!-- CONTACT -->
 ## Contact
 
-Yassine Zairi — [yassinezairi242@gmail.com](mailto:yassinezairi242@gmail.com) · [GitHub](https://github.com/zairi-yassine)
+**Yassine Zairi** — Élève ingénieur Data & IA, EMSI Casablanca
 
-Lien du projet : [https://github.com/zairi-yassine/bam-finance-ai](https://github.com/zairi-yassine/bam-finance-ai)
+[yassinezairi242@gmail.com](mailto:yassinezairi242@gmail.com) · [GitHub](https://github.com/zairi-yassine) · [LinkedIn](https://linkedin.com/in/yassine-zairi-4a87771ba)
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
-<!-- MARKDOWN LINKS & IMAGES -->
-<!-- https://www.markdownguide.org/basic-syntax/#reference-style-links -->
-[contributors-shield]: https://img.shields.io/github/contributors/zairi-yassine/bam-finance-ai.svg?style=for-the-badge
-[contributors-url]: https://github.com/zairi-yassine/bam-finance-ai/graphs/contributors
-[forks-shield]: https://img.shields.io/github/forks/zairi-yassine/bam-finance-ai.svg?style=for-the-badge
-[forks-url]: https://github.com/zairi-yassine/bam-finance-ai/network/members
-[stars-shield]: https://img.shields.io/github/stars/zairi-yassine/bam-finance-ai.svg?style=for-the-badge
-[stars-url]: https://github.com/zairi-yassine/bam-finance-ai/stargazers
-[issues-shield]: https://img.shields.io/github/issues/zairi-yassine/bam-finance-ai.svg?style=for-the-badge
-[issues-url]: https://github.com/zairi-yassine/bam-finance-ai/issues
-[license-shield]: https://img.shields.io/github/license/zairi-yassine/bam-finance-ai.svg?style=for-the-badge
-[license-url]: https://github.com/zairi-yassine/bam-finance-ai/blob/master/LICENSE.txt
-[product-screenshot]: docs/architecture.png
-[product-screenshot-ui]: docs/ui_screenshot.png
-
-[Python-badge]: https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white
-[Python-url]: https://www.python.org/
-[Azure-badge]: https://img.shields.io/badge/Microsoft_Azure-0089D6?style=for-the-badge&logo=microsoft-azure&logoColor=white
-[Azure-url]: https://azure.microsoft.com/
-[dbt-badge]: https://img.shields.io/badge/dbt-FF694B?style=for-the-badge&logo=dbt&logoColor=white
-[dbt-url]: https://www.getdbt.com/
-[LangGraph-badge]: https://img.shields.io/badge/LangGraph-1C3C3C?style=for-the-badge&logo=langchain&logoColor=white
-[LangGraph-url]: https://langchain-ai.github.io/langgraph/
-[FastAPI-badge]: https://img.shields.io/badge/FastAPI-005571?style=for-the-badge&logo=fastapi
-[FastAPI-url]: https://fastapi.tiangolo.com/
-[Next.js-badge]: https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=next.js&logoColor=white
-[Next.js-url]: https://nextjs.org/
+<div align="center">
+<sub>Projet personnel — data engineering & IA appliquée aux services financiers marocains.</sub>
+</div>

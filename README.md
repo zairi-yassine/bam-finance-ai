@@ -19,6 +19,16 @@
   </p>
 </div>
 
+
+<p align="center">
+  <a href="https://zairi-yassine.github.io/bam-finance-ai/docs/architecture.html">
+    <img src="docs/assets/architecture.svg" alt="Architecture End-to-End BAM Financial Analytics — cliquez pour la version interactive" width="100%">
+  </a>
+</p>
+<p align="center">
+  <a href="https://zairi-yassine.github.io/bam-finance-ai/docs/architecture.html"><strong>👉 Voir l'architecture interactive (dark/light mode, survol des composants)</strong></a>
+</p>
+
 <!-- TABLE OF CONTENTS -->
 <details>
   <summary>Table des matières</summary>
@@ -66,8 +76,6 @@ Ce projet répond à un problème concret : les rapports annuels de Bank Al-Magh
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ### Aperçu visuel
-
-![Architecture End-to-End](docs/assets/architecture.svg)
 
 ![Pipeline ELT Bronze Silver Gold](docs/assets/pipeline.svg)
 

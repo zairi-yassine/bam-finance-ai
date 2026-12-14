@@ -65,6 +65,12 @@ Ce projet répond à un problème concret : les rapports annuels de Bank Al-Magh
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
+### Aperçu visuel
+
+![Architecture End-to-End](docs/assets/architecture.svg)
+
+![Pipeline ELT Bronze Silver Gold](docs/assets/pipeline.svg)
+
 ### Construit avec
 
 *   [![Python][Python-badge]][Python-url]
